@@ -272,9 +272,18 @@ export function createBot(): (line: string) => string {
       }
       const base = broad ? BROAD_PCT : BASE_PCT;
       const factor = s.lossStreak >= 3 ? 0.25 : s.lossStreak >= 2 ? 0.5 : 1;
-      const pct = Math.max(MIN_PCT, Math.floor(base * factor));
+      // The replay rejects a buy whose spend is more than the free BTC
+      // balance, so a breakout used to be skipped outright whenever the
+      // balance could not afford the full 25%/45% entry. Shrink the
+      // entry to what the balance affords instead, down to the 20%
+      // minimum, so a late breakout still gets its chance instead of
+      // being lost for want of a few percent of headroom.
+      const free = btc - waitingBuys();
+      const afford = e > 0n ? Number((free * 100n) / e) : 0;
+      const pct = Math.min(Math.max(MIN_PCT, Math.floor(base * factor)), afford);
+      if (pct < MIN_PCT) return '{"action":"hold"}';
       const spend = (e * BigInt(pct)) / 100n;
-      if (spend <= btc - waitingBuys()) {
+      if (spend <= free) {
         s.pending = { side: 'buy', amount: spend, t: t as number, entry: true };
         s.entryDecisionClose = k;
         s.totalSpend = 0n;
