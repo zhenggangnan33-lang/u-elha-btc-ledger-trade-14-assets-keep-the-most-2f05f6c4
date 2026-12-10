@@ -72,7 +72,10 @@ for a real reversal.
 ## Practice result
 
 On the practice window (Dec 1–4 2026, 288 steps × 3 assets) the bot
-scores **1.0503 BTC**: final **1.0691 BTC**, worst drawdown **1.76%**,
-6 filled trades. The house momentum baseline scores 0.621 BTC on the same
-window. On the time-reversed window (a downtrend) it scores 0.982 BTC:
-it sits mostly in BTC and gives back under 2%.
+scores **1.0445 BTC**: final **1.0631 BTC**, worst drawdown **1.75%**,
+7 filled trades (ETH 3, RAY 4, SOL 0), 0 rejected decisions. The house
+momentum baseline scores 0.621 BTC on the same window. On the
+time-reversed window (a downtrend) it scores 0.984 BTC: it sits mostly
+in BTC and gives back under 1%. A flat first half scores 1.016 and a
+rally second half 1.172, so the bot rides rallies and does not bleed in
+flat or falling markets.

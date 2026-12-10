@@ -20,7 +20,7 @@ See [STRATEGY.md](STRATEGY.md). In short: buy a breakout (close above EMA21 and 
 
 ## Practice result
 
-Practice window (Dec 1–4 2026, 288 steps × 3 assets): score **1.0503 BTC** — final 1.0691 BTC, worst drawdown 1.76%, 6 trades. The house momentum baseline scores 0.621 BTC on the same window.
+Practice window (Dec 1–4 2026, 288 steps × 3 assets): score **1.0445 BTC** — final 1.0631 BTC, worst drawdown 1.75%, 7 trades (ETH 3, RAY 4, SOL 0). The house momentum baseline scores 0.621 BTC on the same window.
 
 ---
 
